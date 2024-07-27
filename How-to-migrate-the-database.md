@@ -18,25 +18,30 @@ Specifically, any changes that are destructive of existing data are not allowed 
 
 ### Destructive Operations
 1. Dropping a table
-2. Removing a column
-3. Renaming a table
-4. Renaming a column
-5. Changing the data type of a column
+1. Removing a column
+1. Renaming a table
+1. Renaming a column
+1. Changing the data type of a column
 
 ### Non-destructive Operations
 1. Adding a new table
-2. Adding a new column
+1. Adding a new column
 
 ## Plan for Destructive Operations
 If the data is not being actively used in the current app version, with any destructive operation, consider the following:
-1. API stability - consider whether older clients, whether browser- or mobile-based, might not be updated at the same time as the deployed backend server, and handle any related errors appropriately.
-1. Backup processes - some scripts or backup systems might depend on specific tables or columns to be present
-1. External systems - are there any external systems that might export or import the data?
-1. Historical data - If the table could be useful for understanding the system in the future, and does not add significant storage costs, it can be retained with little cost. Provide documentation about the decision to retain historical data and the context of its usage at the time it was retired.
+1. **API stability** - consider whether older clients, whether browser- or mobile-based, might not be updated at the same time as the deployed backend server, and handle any related errors appropriately.
+1. **Backup processes** - some scripts or backup systems might depend on specific tables or columns to be present
+1. **External systems** - are there any external systems that might export or import the data?
+1. **Historical data** - If the table could be useful for understanding the system in the future, and does not add significant storage costs, it can be retained with little cost. Provide documentation about the decision to retain historical data and the context of its usage at the time it was retired.
 
 ### Dropping a table
-In order to drop a table, first ensure that the table is not being used or referenced anywhere in the applications. If the data is being used, first deploy changes that remove those dependencies. If the data is required but no longer needs to be updated or used in any SQL queries, the the data might be converted into a static file format such as JSON or stored in some other document database. In the case of APIs that must be maintained for backwards compatibility on older clients.
+In order to drop a table, first ensure that the table is not being used or referenced anywhere in the application(s). If the data is being used, first deploy changes that remove those dependencies. If the data is required but no longer needs to be updated or used in any SQL queries, the the data might be converted into a static file format such as JSON or stored in some other document database. In the case of APIs that must be maintained for backwards compatibility on older clients, this static data can be used in lieu of the table reference.
 
-Once that is complete, you can drop the table.
+Once that is complete, you can drop the table. Create a new migration on the Rails app and run it on the next deployment.
+
+### Removing a column
+In order to remove a column, first ensure that the column is not being used or referenced anywhere in the application(s). If the data is being used, first deploy changes that remove those dependencies. 
+
+Once that is complete, you can remove the column. Create a new migration on the Rails app and run it on the next deployment.
 
 ## Plan for Non-destructive Operations
