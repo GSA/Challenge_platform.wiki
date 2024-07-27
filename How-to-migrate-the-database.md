@@ -6,7 +6,7 @@ Database migration, or changing the schema, always carries a certain amount of r
 ## Architectural Evolution
 At the time of writing, the Challenge portal is built on the Elixir/Phoenix stack. The end state of the application will be to retire the Phoenix app and run everything on Rails. Until that is achieved, there will be an indefinite period where two applications work in tandem to deliver the full set of features.
 
-### Two Data-driven Applications
+### Two Applications
 1. Challenge Portal (Manage Challenges & Submissions)
 2. Challenge Platform (Evaluation & Submission)
 
@@ -28,8 +28,15 @@ Specifically, any changes that are destructive of existing data are not allowed 
 2. Adding a new column
 
 ## Plan for Destructive Operations
+If the data is not being actively used in the current app version, with any destructive operation, consider the following:
+1. API stability - consider whether older clients, whether browser- or mobile-based, might not be updated at the same time as the deployed backend server, and handle any related errors appropriately.
+1. Backup processes - some scripts or backup systems might depend on specific tables or columns to be present
+1. External systems - are there any external systems that might export or import the data?
+1. Historical data - If the table could be useful for understanding the system in the future, and does not add significant storage costs, it can be retained with little cost. Provide documentation about the decision to retain historical data and the context of its usage at the time it was retired.
 
 ### Dropping a table
-In order to drop a table, you must first ensure that the table is not being used or referenced anywhere in the applications. 
+In order to drop a table, first ensure that the table is not being used or referenced anywhere in the applications. If the data is being used, first deploy changes that remove those dependencies. If the data is required but no longer needs to be updated or used in any SQL queries, the the data might be converted into a static file format such as JSON or stored in some other document database. In the case of APIs that must be maintained for backwards compatibility on older clients.
+
+Once that is complete, you can drop the table.
 
 ## Plan for Non-destructive Operations
