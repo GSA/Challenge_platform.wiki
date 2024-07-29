@@ -31,6 +31,7 @@ Specifically, any changes that are destructive of existing data are not allowed 
 1. Adding a new column
 
 # Destructive Migrations Operations
+## Before you destroy (data)
 For all destructive operations, consider the following:
 1. **API stability** - consider whether older clients, whether browser- or mobile-based, might not be updated at the same time as the deployed backend server, and handle any related errors appropriately.
 1. **Backup processes** - some scripts or backup systems might depend on specific tables or columns being present
