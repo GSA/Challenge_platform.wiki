@@ -19,14 +19,14 @@ challenge.gov aims to achieve zero downtime for regular operations such as data 
 ### Both Applications
 Specifically, any changes that are destructive of existing data are not allowed until _all applications_ have been updated to remove their dependence on that data.
 
-### Destructive Operations
+### List of Destructive Operations
 1. Dropping a table
 1. Removing a column
 1. Renaming a table
 1. Renaming a column
 1. Changing the data type of a column
 
-### Non-destructive Operations
+### List of Non-destructive Operations
 1. Adding a new table
 1. Adding a new column
 
