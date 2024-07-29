@@ -27,7 +27,7 @@ Specifically, any changes that are destructive of existing data are not allowed 
 1. Changing the data type of a column
 
 ### List of Non-destructive Operations
-1. Adding a new table
+1. Creating a new table
 1. Adding a new column
 
 # Destructive Migrations Operations
