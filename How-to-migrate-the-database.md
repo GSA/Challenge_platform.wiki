@@ -33,7 +33,7 @@ For all destructive operations, consider the following:
 1. **Backup processes** - some scripts or backup systems might depend on specific tables or columns being present
 1. **External systems** - are there any external systems that might export or import the data?
 1. **Historical data** - If the table could be useful for understanding the system in the future, maybe it should be retained as long as it does not add significant storage costs.
-    * Provide documentation about the decision to retain historical data and the context of its usage at the time it was retired.
+    * Provide documentation about the decision to retain historical data and the context of its usage when it was retired.
 
 ## Dropping a table
 In order to drop a table, first ensure that the table is not being used or referenced anywhere in the application(s). If the data is being used, first deploy changes that remove those dependencies. If the data is required but no longer needs to be updated or used in any SQL queries, it might be converted into a static file format such as JSON or stored in some other document storage solution. In the case of APIs that must be maintained for backwards compatibility on older clients, this static data can be used in lieu of the table reference.
