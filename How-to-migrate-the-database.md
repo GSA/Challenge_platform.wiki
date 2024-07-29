@@ -14,7 +14,7 @@ At the time of writing, the Challenge portal is built on the Elixir/Phoenix stac
 2. Challenge Platform (Manage Evaluations, Evaluate Submissions)
 
 ## Zero downtime deployment
-The site aims to achieve zero downtime for regular operations such as data migration. This imposes certain restrictions on what is possible and how to accomplish the desired schema changes.
+challenge.gov aims to achieve zero downtime for regular operations such as data migration. This imposes certain restrictions on what is possible and how to accomplish the desired schema changes.
 
 ### Both Applications
 Specifically, any changes that are destructive of existing data are not allowed until _all applications_ have been updated to remove their dependence on that data.
