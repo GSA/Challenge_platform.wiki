@@ -3,6 +3,9 @@
 ## Why does it matter?
 Database migration, or changing the schema, always carries a certain amount of risk in a production system. This document is intended to highlight the specific risks of changing a database used by two different applications.
 
+### Before you begin
+Determine if the schema changes have impacts on both applications. If the changes only impact data for a single application, you do not need to coordinate code changes and deployments on both applications. You should still follow the practices for zero-downtime deployments below, but deployment and release management will be easier.
+
 ## Architectural Evolution
 At the time of writing, the Challenge portal is built on the Elixir/Phoenix stack. The end state of the application will be to retire the Phoenix app and run everything on Rails. Until that is achieved, there will be an interim period where two applications work in tandem to deliver the full set of features.
 
@@ -67,4 +70,4 @@ Changing data types requires additional planning depending on the old and new ty
 New data can be added more easily than changes that destroy or modify existing data. For new data, create the migration in Rails. In most cases new data will be tied to new features (Rails app only) and therefore no changes required for Phoenix. Migrations are run as part of the normal deployment process before code is updated, so that you can be assured that the schema will exist when the app code is updated. To avoid any risk of bad migration causing production issues, you can separate the deployment of migration changes from the deployment of code changes that reference that migration.
 
 # Phoenix-only Changes (production updates)
-During the course of Rails development, it might be necessary to update something in the Phoenix app that requires a schema change in production before the Rails app is deployed. In that case you can create the migration on the phoenix app with `mix ecto.gen.migration` and deploy it through to production. After it is in production, update the `db/structure.sql` in Rails to reflect the new schema so that it is in sync with Phoenix production environment. The development branch of Phoenix should be kept up to date with `production` in the normal development flow.
+During the course of Rails development, it might be necessary to update something in the Phoenix app that requires a schema change in production before the Rails app is deployed. In that case you can create the migration on the phoenix app with `mix ecto.gen.migration` and deploy it through to production. After it is in production, update the `db/structure.sql` in Rails to reflect the new schema so that it is in sync with Phoenix production environment. The development branch of Phoenix should be kept up to date with `production` in the normal development flow so schema changes will be applied downstream to the feature branch.
