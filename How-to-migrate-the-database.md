@@ -63,3 +63,6 @@ Changing data types requires additional planning depending on the old and new ty
 
 ## Plan for Non-destructive Operations
 New data can be added more easily than changes that destroy or modify existing data. For new data, create the migration in Rails. In most cases new data will be tied to new features (Rails app only) and therefore no changes required for Phoenix. Migrations are run as part of the normal deployment process before code is updated, so that you can be assured that the schema will exist when the app code is updated. To avoid any risk of bad migration causing production issues, you can separate the deployment of migration changes from the deployment of code changes that reference that migration.
+
+## Plan for Phoenix-only changes
+During the course of Rails development, it might be necessary to update something in the Phoenix app that requires a schema change in production before the Rails app is deployed. In that case you can create the migration on the phoenix app with `mix ecto.gen.migration` and deploy it through to production. After it is in production, update the `db/structure.sql` in Rails to reflect the new schema so that it is in sync with Phoenix production environment. The development branch of Phoenix should be kept up to date with `production` in the normal development flow.
